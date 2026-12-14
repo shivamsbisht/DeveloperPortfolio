@@ -53,8 +53,7 @@ DeveloperPortfolio/
 └── Screenshots/
     ├── backup_demo.png        Successful backup run
     ├── github_profile.png     GitHub profile evidence
-    ├── linkedin_profile.png   LinkedIn profile evidence
-    └── ...                    Supporting screenshots
+    └── linkedin_profile.png   LinkedIn profile evidence
 ```
 
 ---
@@ -178,17 +177,17 @@ All of these are **beginner-level** skills developed during Semester 1:
 | Screenshot | Evidence |
 |---|---|
 | [`backup_demo.png`](Screenshots/backup_demo.png) | `backup.sh` created an archive successfully |
-| [`github_profile.png`](Screenshots/github_profile.png) | GitHub bio, skills and pinned repository |
-| [`linkedin_profile.png`](Screenshots/linkedin_profile.png) | LinkedIn education, headline and project |
+| [`github_profile.png`](Screenshots/github_profile.png) | GitHub bio, skills, README and repository list |
+| [`linkedin_profile.png`](Screenshots/linkedin_profile.png) | LinkedIn headline, university and location |
 
-More evidence, including earlier lab captures, is listed in
-[`Screenshots/README.md`](Screenshots/README.md).
+Each screenshot is a real capture; [`Screenshots/README.md`](Screenshots/README.md)
+records where it came from and what it shows.
 
 ---
 
 ## Academic context
 
 This repository was created for the **CSE103 Developer Ecosystem capstone**
-(100 marks) at K.R. Mangalam University. It is individual work. The Linux
-captures were taken on the Ubuntu lab virtual machine, and the screenshots
-from earlier lab exercises are labelled with their original source files.
+(100 marks) at K.R. Mangalam University. It is individual work. The Linux and
+Bash captures were taken on the Ubuntu lab virtual machine, and the API files
+were fetched from that same machine.

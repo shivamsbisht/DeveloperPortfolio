@@ -2,40 +2,54 @@
 
 This folder holds the screenshots used as evidence in the portfolio.
 
-The three screenshots required by the brief are stored at the top level:
-
-| File | What it shows |
-|---|---|
-| `backup_demo.png` | A successful run of `ShellScripts/backup.sh` |
-| `github_profile.png` | The public GitHub profile with bio and pinned repository |
-| `linkedin_profile.png` | The public LinkedIn profile with education and project |
-
-The remaining folders group supporting screenshots:
-
-| Folder | Contents |
-|---|---|
-| `linux/` | Terminal screenshots from the Ubuntu lab work |
-| `git/` | Git and GitHub workflow screenshots |
-| `api/` | API request and `jq` output screenshots |
-| `portfolio/` | Screenshots of the published portfolio website |
-
 ## Index
 
 | File | What it proves | Source |
 |---|---|---|
-| `backup_demo.png` | `backup.sh` produced a timestamped archive and printed its name and size | Ubuntu lab virtual machine |
-| `github_profile.png` | GitHub profile with photo, bio, skills and pinned repository | github.com/shivamsbisht |
-| `linkedin_profile.png` | LinkedIn profile with headline, education and the DeveloperPortfolio project | linkedin.com/in/shivam-bisht-a56102441 |
+| `backup_demo.png` | `ShellScripts/backup.sh` created a timestamped archive, printed its path and size, and appended a success line to `backup.log` | Ubuntu lab virtual machine |
+| `github_profile.png` | GitHub profile with photo, bio (name, university and skills), profile README, repository list and contribution graph | github.com/shivamsbisht |
+| `linkedin_profile.png` | LinkedIn profile card with photo, headline, university and location | linkedin.com/in/shivam-bisht-a56102441 |
 
-Supporting screenshots for the Linux, Git, API and website sections are added
-to the folders listed above and described in the final index.
+The first two are referenced directly from [`../README.md`](../README.md); all
+three are linked from the portfolio website.
 
 ## Evidence rules
 
-- Every screenshot is a real capture from the machine or website named in
-  [`README.md`](README.md).
-- Earlier lab screenshots are labelled with the original lab file they came
-  from; they are not presented as new work.
-- No image is edited to change a command, a result or a date.
-- No passwords, tokens, phone numbers or other private information appear in
-  any screenshot.
+- Every screenshot is a real capture of the machine or website named in the
+  table above. None is a mockup, a re-creation or an AI-generated image.
+- No screenshot is edited to change a command, a result, a date or a number.
+  The only processing applied is cropping, which removes empty desktop space
+  around the window.
+- No password, token, phone number or other private information appears in any
+  screenshot. Earlier lab captures that are not part of this folder are cited
+  by their original lab file names in the course submission.
+
+## What each screenshot shows
+
+### `backup_demo.png`
+
+The VMware window titled "Ubuntu 64-bit 26-10" with a terminal in
+`~/DeveloperPortfolio`. The pasted block runs the backup script, lists the
+newest archives and prints the last log line. The visible output includes:
+
+```text
+Backup created successfully.
+File: /home/shivam5637/DeveloperPortfolio_Backups/backup_2026-12-14_21-14-31.tar.gz
+Size: 60K
+2026-12-14 21:14:31 | SUCCESS | /home/shivam5637/DeveloperPortfolio | .../backup_2026-12-14_21-14-31.tar.gz | 60K
+```
+
+### `github_profile.png`
+
+The public profile page as seen by a signed-out visitor, so it shows exactly
+what a recruiter or examiner would see: name, bio, profile README with the
+technical skills table, repository list including `DeveloperPortfolio`, and
+the contribution graph.
+
+### `linkedin_profile.png`
+
+The public profile page, captured from a signed-in session because LinkedIn
+limits what a signed-out visitor can see. The crop shows the profile card:
+photo, name, the headline (which lists Python, Java, HTML & CSS and pandas),
+the K.R. Mangalam University entry, location and connection count. The
+browser address bar is left in the frame so the URL is visible.
