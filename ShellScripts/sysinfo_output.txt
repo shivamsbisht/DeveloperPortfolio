@@ -1,0 +1,24 @@
+============================================================
+ System Information Report
+ Student : Shivam Singh Bisht
+ Roll No : 2601060041
+ Date    : 14 December 2026, 06:07:40
+ Host    : shivam5637-VMware-Virtual-Platform
+============================================================
+
+CPU
+  Model : Intel(R) Core(TM) Ultra 5 225H
+  Cores : 8
+
+Memory (free -h)
+  Total: 5.2Gi   Used: 1.4Gi   Free: 2.5Gi   Available: 3.9Gi
+
+Top 3 processes by CPU usage
+  USER         PID      %CPU   %MEM   COMMAND
+  shivam5+     5424     7.4    4.3    /usr/bin/ptyxis --gapplication-service 
+  shivam5+     5604     3.7    0.8    /usr/libexec/localsearch-extractor-3 --socket-fd 3 
+  shivam5+     3714     1.5    4.5    /usr/bin/gnome-shell --mode=ubuntu 
+
+============================================================
+ Report generated successfully.
+============================================================
