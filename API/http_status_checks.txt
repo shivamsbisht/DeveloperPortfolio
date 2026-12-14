@@ -1,0 +1,5 @@
+HTTP status checks
+------------------
+GET https://api.github.com/users/shivamsbisht -> 200
+GET https://jsonplaceholder.typicode.com/posts -> 200
+GET https://api.github.com/users/this-user-does-not-exist-2601060041 -> 404
