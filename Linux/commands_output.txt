@@ -1,0 +1,65 @@
+# Linux command outputs
+# Host: shivam5637-VMware-Virtual-Platform
+# Generated: 2026-12-14 06:07:40
+
+## uname -a
+Linux shivam5637-VMware-Virtual-Platform 7.0.0-42-generic #42-Ubuntu SMP PREEMPT_DYNAMIC Thu Oct 15 08:06:44 UTC 2026 x86_64 GNU/Linux
+
+## ls -la ~
+total 112
+drwxr-x--- 21 shivam5637 shivam5637 4096 Dec 14 06:07 .
+drwxr-xr-x  3 root       root       4096 Oct 26 23:13 ..
+-rw-------  1 shivam5637 shivam5637 5864 Dec  5 10:19 .bash_history
+-rw-r--r--  1 shivam5637 shivam5637  220 Feb 13  2026 .bash_logout
+-rw-r--r--  1 shivam5637 shivam5637 3771 Feb 13  2026 .bashrc
+drwx------ 15 shivam5637 shivam5637 4096 Dec  4 11:42 .cache
+drwx------ 16 shivam5637 shivam5637 4096 Oct 29 22:55 .config
+-rw-rw-r--  1 shivam5637 shivam5637   91 Nov  6 22:58 .gitconfig
+drwx------  2 shivam5637 shivam5637 4096 Oct 29 14:32 .gnupg
+drwx------  4 shivam5637 shivam5637 4096 Oct 26 23:26 .local
+-rw-r--r--  1 shivam5637 shivam5637  807 Feb 13  2026 .profile
+drwx------  2 shivam5637 shivam5637 4096 Oct 26 23:26 .ssh
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Desktop
+drwxrwxr-x  8 shivam5637 shivam5637 4096 Dec 14 06:07 DeveloperPortfolio
+drwxrwxr-x  2 shivam5637 shivam5637 4096 Dec  4 11:15 DeveloperPortfolio_Backups
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Documents
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Downloads
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Music
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Pictures
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Public
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Templates
+drwxr-xr-x  2 shivam5637 shivam5637 4096 Oct 26 23:26 Videos
+drwxrwxr-x  2 shivam5637 shivam5637 4096 Oct 29 23:13 cse103_backups
+drwxrwxr-x  4 shivam5637 shivam5637 4096 Nov  6 22:59 cse103_lab
+drwxrwxr-x  3 shivam5637 shivam5637 4096 Nov 26 17:22 developer-portfolio
+-rwxrwxr-x  1 shivam5637 shivam5637  779 Oct 29 22:41 script4_backup.sh
+drwx------  6 shivam5637 shivam5637 4096 Nov 25 22:59 snap
+
+## ps aux | head -10
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.3  0.3  27424 17576 ?        Ss   05:39   0:06 /usr/lib/systemd/systemd --switched-root --system --deserialize=55 auto automatic-ubiquity noprompt
+root           2  0.0  0.0      0     0 ?        S    05:39   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    05:39   0:00 [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   05:39   0:00 [kworker/R-rcu_gp]
+root           5  0.0  0.0      0     0 ?        I<   05:39   0:00 [kworker/R-sync_wq]
+root           6  0.0  0.0      0     0 ?        I<   05:39   0:00 [kworker/R-kvfree_rcu_reclaim]
+root           7  0.0  0.0      0     0 ?        I<   05:39   0:00 [kworker/R-slub_flushwq]
+root           8  0.0  0.0      0     0 ?        I<   05:39   0:00 [kworker/R-netns]
+root          11  0.0  0.0      0     0 ?        I    05:39   0:00 [kworker/0:1-cgroup_free]
+
+## df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.5M  1.1G   1% /run
+/dev/sda2        24G   12G   11G  52% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           2.7G  8.0K  2.7G   1% /tmp
+tmpfs           537M   96K  536M   1% /run/user/1000
+/dev/sr0        108M  108M     0 100% /run/media/shivam5637/CDROM
+/dev/sr1        6.1G  6.1G     0 100% /run/media/shivam5637/Ubuntu 26.04.1 LTS amd64
+
+## free -h
+               total        used        free      shared  buff/cache   available
+Mem:           5.2Gi       1.4Gi       2.5Gi        17Mi       1.7Gi       3.9Gi
+Swap:          4.0Gi          0B       4.0Gi
