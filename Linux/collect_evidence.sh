@@ -26,7 +26,15 @@ cpu_cores="$(nproc)"
 mem_total="$(free -h | awk '/^Mem:/ {print $2}')"
 mem_available="$(free -h | awk '/^Mem:/ {print $7}')"
 
-disk_row="$(lsblk -d -o NAME,SIZE,ROTA,TYPE -n | awk '$4 == "disk" {print; exit}')"
+root_source="$(findmnt -n -o SOURCE / 2>/dev/null)"
+root_disk="$(lsblk -no PKNAME "$root_source" 2>/dev/null | head -n 1)"
+
+if [ -n "$root_disk" ]; then
+  disk_row="$(lsblk -d -o NAME,SIZE,ROTA,TYPE -n "/dev/${root_disk}" | head -n 1)"
+else
+  disk_row="$(lsblk -d -o NAME,SIZE,ROTA,TYPE -n | awk '$4 == "disk" && $1 !~ /^(fd|sr)/' | sort -k2 -h -r | head -n 1)"
+fi
+
 disk_name="$(printf '%s\n' "$disk_row" | awk '{print $1}')"
 disk_size="$(printf '%s\n' "$disk_row" | awk '{print $2}')"
 disk_rota="$(printf '%s\n' "$disk_row" | awk '{print $3}')"
