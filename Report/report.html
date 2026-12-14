@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capstone Project Report - Shivam Singh Bisht</title>
+<style>
+  @page { size: A4; }
+
+  :root {
+    --green: #0f5c4a;
+    --green-dark: #0a3f33;
+    --green-soft: #eef5f2;
+    --ink: #1b1c1c;
+    --muted: #5d6b66;
+    --rule: #d7e2dd;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.6pt;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  p { margin: 0 0 8pt; text-align: justify; }
+  strong { color: #101010; }
+  a { color: var(--green); text-decoration: none; }
+
+  h1, h2 { font-weight: 600; color: var(--green-dark); page-break-after: avoid; }
+
+  h1.section {
+    font-size: 17pt;
+    line-height: 1.25;
+    margin: 22pt 0 12pt;
+    padding: 0 0 6pt;
+    border-bottom: 2.5pt solid var(--green);
+    page-break-before: auto;
+    page-break-inside: avoid;
+  }
+  h1.section .num {
+    display: block;
+    font-size: 8.5pt;
+    letter-spacing: 1.4pt;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3pt;
+    font-weight: 600;
+  }
+  h1.nobreak { page-break-before: auto; margin-top: 16pt; }
+
+  h2 {
+    font-size: 11.6pt;
+    margin: 15pt 0 6pt;
+    padding-left: 7pt;
+    border-left: 3pt solid var(--green);
+  }
+
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.4pt;
+    margin: 4pt 0 11pt;
+    page-break-inside: avoid;
+  }
+  table.grid th {
+    background: var(--green);
+    color: #fff;
+    text-align: left;
+    padding: 4.5pt 6pt;
+    font-weight: 600;
+    font-size: 8.8pt;
+  }
+  table.grid td {
+    padding: 4.2pt 6pt;
+    border-bottom: 0.6pt solid var(--rule);
+    vertical-align: top;
+  }
+  table.grid tr:nth-child(even) td { background: #fafcfb; }
+  table.grid td.k { font-weight: 600; color: #22322c; white-space: nowrap; }
+
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    background: #f6f9f7;
+    border: 0.6pt solid var(--rule);
+    border-left: 3pt solid var(--green);
+    padding: 6pt 8pt;
+    margin: 3pt 0 9pt;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    page-break-inside: avoid;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f2f6f4;
+    padding: 0.4pt 2.4pt;
+    border-radius: 2pt;
+    color: #14453a;
+  }
+  .caption {
+    font-size: 8.4pt;
+    color: var(--muted);
+    margin: -4pt 0 12pt;
+    text-align: left;
+  }
+
+  figure {
+    margin: 8pt 0 4pt;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  figure img {
+    display: block;
+    max-width: 100%;
+    border: 0.6pt solid var(--rule);
+    background: #fff;
+    margin: 0 auto;
+  }
+
+  .cols { display: flex; gap: 8mm; }
+  .cols > div { flex: 1; }
+  .keep { page-break-inside: avoid; }
+
+  .two-shots { display: flex; gap: 5mm; align-items: flex-start; }
+  .two-shots figure { flex: 1; margin: 0; }
+  .two-shots img { width: 100%; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    height: 247mm;
+    position: relative;
+    page-break-after: always;
+    padding-top: 6mm;
+  }
+  .cover-band { height: 7mm; background: var(--green); margin: 0 0 26mm; }
+  .cover-kicker {
+    font-size: 9pt;
+    letter-spacing: 3pt;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin: 0 0 8pt;
+  }
+  .cover-title {
+    font-size: 33pt;
+    line-height: 1.1;
+    color: var(--green-dark);
+    margin: 0 0 10pt;
+    font-weight: 700;
+    letter-spacing: -0.4pt;
+  }
+  .cover-sub {
+    font-size: 12pt;
+    color: var(--muted);
+    margin: 0 0 26mm;
+    text-align: left;
+  }
+  .cover-course {
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--ink);
+    border-top: 1pt solid var(--rule);
+    padding-top: 8pt;
+    margin: 0 0 10pt;
+  }
+  table.cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8pt;
+    margin: 0 0 10mm;
+  }
+  table.cover-meta th {
+    text-align: left;
+    width: 34mm;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 3.2pt 0;
+    vertical-align: top;
+  }
+  table.cover-meta td { padding: 3.2pt 0; }
+  .cover-links {
+    border-top: 1pt solid var(--rule);
+    padding-top: 8pt;
+    font-size: 9.4pt;
+  }
+  .cover-links div { margin-bottom: 3pt; }
+  .cover-links span {
+    display: inline-block;
+    width: 30mm;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover-foot {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-size: 8.4pt;
+    color: var(--muted);
+    border-top: 1pt solid var(--rule);
+    padding-top: 5pt;
+  }
+
+  /* ---------- contents ---------- */
+  table.toc {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.2pt;
+    margin-top: 10pt;
+  }
+  table.toc td { padding: 6pt 0; border-bottom: 0.6pt dotted #cfdcd7; }
+  table.toc td.pg { text-align: right; width: 14mm; color: var(--muted); }
+
+  .sig {
+    margin-top: 22mm;
+    font-size: 9.6pt;
+    color: #33413c;
+  }
+  .sig .line {
+    border-top: 0.8pt solid #8a9a94;
+    width: 66mm;
+    margin-top: 14mm;
+    padding-top: 3pt;
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band"></div>
+  <p class="cover-kicker">Capstone Project</p>
+  <h1 class="cover-title">Beginner Developer<br>Ecosystem Portfolio</h1>
+  <p class="cover-sub">Linux system documentation, Bash automation, Git and GitHub, REST APIs and a published developer portfolio.</p>
+
+  <p class="cover-course">CS Fundamentals and Career Pathways</p>
+
+  <table class="cover-meta">
+    <tr><th>Name</th><td>Shivam Singh Bisht</td></tr>
+    <tr><th>Course</th><td>BCA — Artificial Intelligence &amp; Data Science</td></tr>
+    <tr><th>Section</th><td>C</td></tr>
+    <tr><th>Roll Number</th><td>2601060041</td></tr>
+    <tr><th>Subject</th><td>CS Fundamentals and Career Pathways</td></tr>
+    <tr><th>Batch</th><td>2026–2029</td></tr>
+    <tr><th>Semester</th><td>1</td></tr>
+    <tr><th>Institution</th><td>K.R. Mangalam University, Gurugram, Haryana</td></tr>
+    <tr><th>Submitted on</th><td>14 December 2026</td></tr>
+  </table>
+
+  <div class="cover-links">
+    <div><span>GitHub</span>github.com/shivamsbisht</div>
+    <div><span>Repository</span>github.com/shivamsbisht/DeveloperPortfolio</div>
+    <div><span>Live site</span>shivamsbisht.github.io/DeveloperPortfolio</div>
+    <div><span>LinkedIn</span>linkedin.com/in/shivam-bisht-a56102441</div>
+  </div>
+
+  <div class="cover-foot">K.R. Mangalam University · Semester 1 · 2026–2029</div>
+</section>
+
+<h1 class="section"><span class="num">Navigation</span>Contents</h1>
+
+<table class="toc">
+  <tr><td>1. Introduction</td><td class="pg">2</td></tr>
+  <tr><td>2. Question 1 — Linux Commands and System Documentation (CO1)</td><td class="pg">2</td></tr>
+  <tr><td>3. Question 2 — Shell Scripting and Automation (CO2)</td><td class="pg">4</td></tr>
+  <tr><td>4. Question 3 — GitHub Repository and REST API Interaction (CO3)</td><td class="pg">5</td></tr>
+  <tr><td>5. Question 4 — Developer Portfolio and Career Roadmap (CO4)</td><td class="pg">7</td></tr>
+  <tr><td>6. Conclusion</td><td class="pg">9</td></tr>
+  <tr><td>Appendix — Project Links</td><td class="pg">10</td></tr>
+</table>
+
+<h1 class="section" id="intro"><span class="num">Section 1</span>Introduction</h1>
+
+<p>This capstone is one repository that shows a complete beginner workflow: documenting a
+Linux machine, writing two Bash scripts, using Git and GitHub, reading data from public REST
+APIs, and publishing a portfolio website with a resume and a learning roadmap.</p>
+
+<p>The work is divided into four questions, each mapped to one course outcome. All files,
+outputs and screenshots are in the public repository, and the website is live on GitHub Pages.</p>
+
+<table class="grid">
+  <tr><th style="width:12%">Question</th><th style="width:10%">CO</th><th>Work</th><th style="width:24%">Folder</th></tr>
+  <tr><td class="k">Q1</td><td>CO1</td><td>Linux system profile, binary conversion and saved command output</td><td><code>Linux/</code></td></tr>
+  <tr><td class="k">Q2</td><td>CO2</td><td>System information script and timestamped backup script</td><td><code>ShellScripts/</code></td></tr>
+  <tr><td class="k">Q3</td><td>CO3</td><td>Public repository, <code>.gitignore</code>, README and API data</td><td><code>API/</code>, root</td></tr>
+  <tr><td class="k">Q4</td><td>CO4</td><td>Resume, learning roadmap, profiles and portfolio website</td><td><code>Portfolio/</code>, site</td></tr>
+</table>
+
+<h1 class="section" id="q1"><span class="num">Question 1 · CO1</span>Linux Commands and System Documentation</h1>
+
+<p><strong>Task:</strong> collect the hardware information of the Linux machine, explain binary
+number representation, and save the output of the required commands.</p>
+
+<h2>1. System profile</h2>
+
+<table class="grid">
+  <tr><th style="width:34%">Component</th><th>Specification</th></tr>
+  <tr><td class="k">CPU model</td><td>Intel(R) Core(TM) Ultra 5 225H</td></tr>
+  <tr><td class="k">CPU cores</td><td>8</td></tr>
+  <tr><td class="k">Total RAM</td><td>5.2 GiB</td></tr>
+  <tr><td class="k">Available RAM</td><td>3.9 GiB</td></tr>
+  <tr><td class="k">Primary storage</td><td>24 GB (<code>sda</code>, HDD — rotational virtual disk)</td></tr>
+  <tr><td class="k">Operating system</td><td>Ubuntu 26.04.1 LTS</td></tr>
+  <tr><td class="k">Kernel version</td><td>7.0.0-42-generic</td></tr>
+</table>
+
+<p>The values were collected with <code>lscpu</code>, <code>free -h</code>, <code>lsblk</code>
+and <code>uname -a</code>. The complete terminal output is saved in
+<code>Linux/commands_output.txt</code>.</p>
+
+<pre>$ uname -a
+Linux shivam5637-VMware-Virtual-Platform 7.0.0-42-generic #42-Ubuntu SMP PREEMPT_DYNAMIC Thu Oct 15 08:06:44 UTC 2026 x86_64 GNU/Linux
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           5.2Gi       1.4Gi       2.5Gi        17Mi       1.7Gi       3.9Gi
+Swap:          4.0Gi          0B       4.0Gi</pre>
+<p class="caption">Output taken from <code>Linux/commands_output.txt</code>.</p>
+
+<div class="keep">
+<h2>2. Binary number representation</h2>
+
+<div class="cols">
+  <div>
+    <p><strong>75 (decimal) to binary</strong></p>
+    <table class="grid">
+      <tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr>
+      <tr><td class="k">75 ÷ 2</td><td>37</td><td>1</td></tr>
+      <tr><td class="k">37 ÷ 2</td><td>18</td><td>1</td></tr>
+      <tr><td class="k">18 ÷ 2</td><td>9</td><td>0</td></tr>
+      <tr><td class="k">9 ÷ 2</td><td>4</td><td>1</td></tr>
+      <tr><td class="k">4 ÷ 2</td><td>2</td><td>0</td></tr>
+      <tr><td class="k">2 ÷ 2</td><td>1</td><td>0</td></tr>
+      <tr><td class="k">1 ÷ 2</td><td>0</td><td>1</td></tr>
+    </table>
+    <p>Remainders read bottom to top: <strong>1001011</strong>. Check: 64 + 8 + 2 + 1 = 75.</p>
+  </div>
+  <div>
+    <p><strong>110101 (binary) to decimal</strong></p>
+    <table class="grid">
+      <tr><th>Place value</th><th>Calculation</th><th>Result</th></tr>
+      <tr><td class="k">2⁰ = 1</td><td>1 × 1</td><td>1</td></tr>
+      <tr><td class="k">2¹ = 2</td><td>0 × 2</td><td>0</td></tr>
+      <tr><td class="k">2² = 4</td><td>1 × 4</td><td>4</td></tr>
+      <tr><td class="k">2³ = 8</td><td>0 × 8</td><td>0</td></tr>
+      <tr><td class="k">2⁴ = 16</td><td>1 × 16</td><td>16</td></tr>
+      <tr><td class="k">2⁵ = 32</td><td>1 × 32</td><td>32</td></tr>
+    </table>
+    <p>32 + 16 + 0 + 4 + 0 + 1 = <strong>53</strong>.</p>
+  </div>
+</div>
+
+<p>Computers use binary because an electronic circuit has two reliable states, on and off,
+which map directly to 1 and 0.</p>
+</div>
+
+<h1 class="section" id="q2"><span class="num">Question 2 · CO2</span>Shell Scripting and Automation</h1>
+
+<p><strong>Task:</strong> write two Bash scripts in <code>ShellScripts/</code> — one prints a
+system information report and one creates a timestamped compressed backup of a folder.</p>
+
+<h2>1. <code>sysinfo.sh</code></h2>
+
+<p>The script prints the student details, CPU model and core count, memory usage and the top
+three processes by CPU. It ends with the line <code>Report generated successfully.</code></p>
+
+<pre>============================================================
+ System Information Report
+ Student : Shivam Singh Bisht
+ Roll No : 2601060041
+ Date    : 14 December 2026, 06:07:40
+ Host    : shivam5637-VMware-Virtual-Platform
+============================================================
+
+CPU
+  Model : Intel(R) Core(TM) Ultra 5 225H
+  Cores : 8
+
+Memory (free -h)
+  Total: 5.2Gi   Used: 1.4Gi   Free: 2.5Gi   Available: 3.9Gi
+
+Top 3 processes by CPU usage
+  USER         PID      %CPU   %MEM   COMMAND
+  shivam5+     5424     7.4    4.3    /usr/bin/ptyxis --gapplication-service 
+  shivam5+     5604     3.7    0.8    /usr/libexec/localsearch-extractor-3 --socket-fd 3 
+  shivam5+     3714     1.5    4.5    /usr/bin/gnome-shell --mode=ubuntu 
+
+============================================================
+ Report generated successfully.
+============================================================</pre>
+<p class="caption">Saved output of <code>./ShellScripts/sysinfo.sh</code> (<code>ShellScripts/sysinfo_output.txt</code>).</p>
+
+<h2>2. <code>backup.sh</code></h2>
+
+<p>The script takes a folder as its argument, creates a timestamped <code>.tar.gz</code> archive
+in <code>~/DeveloperPortfolio_Backups/</code>, and writes a SUCCESS or FAILED line to
+<code>backup.log</code>. It exits with code 1 if the argument is missing or the folder does not
+exist.</p>
+
+<figure>
+  <img src="figures/backup-demo.png" alt="Terminal window showing a successful backup run">
+</figure>
+<p class="caption">Figure 1 — <code>backup.sh</code> run on the Ubuntu virtual machine; the archive is 60K and the log records SUCCESS.</p>
+
+<h1 class="section" id="q3"><span class="num">Question 3 · CO3</span>GitHub Repository and REST API Interaction</h1>
+
+<p><strong>Task:</strong> create a public GitHub repository with a README, <code>.gitignore</code>
+and clear commit history, then fetch data from two public REST APIs with <code>curl</code> and
+analyse it with <code>jq</code>.</p>
+
+<h2>1. Repository</h2>
+
+<figure>
+  <img src="figures/gh-repo.png" alt="The public GitHub repository" style="width:145mm">
+</figure>
+<p class="caption">Figure 2 — The public repository with its description, README, folders and topics.</p>
+
+<p>The repository uses Conventional Commit messages, a <code>.gitignore</code> for Python
+caches, <code>.env</code> files, OS files and archives, and a README that explains every
+folder.</p>
+
+<h2>2. REST API requests</h2>
+
+<p>Two public APIs were used: the GitHub Users API, which returns one object, and
+JSONPlaceholder posts, which returns 100 items. The responses are saved in
+<code>API/github_profile.json</code> and <code>API/sample_posts.json</code>, and explained in
+<code>API/api_summary.md</code>.</p>
+
+<pre>curl https://api.github.com/users/shivamsbisht &gt; API/github_profile.json
+jq '{name:.name, repos:.public_repos, followers:.followers, joined:.created_at}' API/github_profile.json
+
+curl https://jsonplaceholder.typicode.com/posts &gt; API/sample_posts.json
+jq length API/sample_posts.json</pre>
+
+<pre>{
+  "name": "Shivam Singh Bisht",
+  "repos": 6,
+  "followers": 0,
+  "joined": "2026-10-05T02:59:11Z"
+}
+
+100</pre>
+<p class="caption">Output of the two <code>jq</code> commands on the saved responses.</p>
+
+<table class="grid">
+  <tr><th style="width:62%">Request</th><th>Status</th></tr>
+  <tr><td><code>GET</code> GitHub user <code>shivamsbisht</code></td><td><strong>200</strong></td></tr>
+  <tr><td><code>GET</code> JSONPlaceholder posts</td><td><strong>200</strong></td></tr>
+  <tr><td><code>GET</code> a GitHub user that does not exist</td><td><strong>404</strong></td></tr>
+</table>
+
+<p>A 200 means the request succeeded and the body contains the resource; a 404 means the
+resource was not found. Checking the status before reading the body is part of the API work.</p>
+
+<h1 class="section" id="q4" style="page-break-before: always"><span class="num">Question 4 · CO4</span>Developer Portfolio and Career Roadmap</h1>
+
+<p><strong>Task:</strong> prepare a one-page technical resume, a semester-wise learning roadmap,
+GitHub and LinkedIn profiles, and a portfolio website deployed with GitHub Pages.</p>
+
+<h2>1. Resume</h2>
+
+<figure>
+  <img src="figures/resume-page.png" alt="One-page technical resume" style="width:118mm">
+</figure>
+<p class="caption">Figure 3 — The resume (<code>Portfolio/resume.pdf</code>), one A4 page.</p>
+
+<p>The resume lists education, beginner-level technical skills, three projects and activities.
+It has no phone number, and the HackerRank certificate is shown on the website instead.</p>
+
+<div class="keep">
+<h2>2. Learning roadmap</h2>
+
+<p><code>Portfolio/learning_roadmap.md</code> separates what is complete from what is planned;
+only Semester 1 is marked as current.</p>
+
+<table class="grid">
+  <tr><th style="width:24%">Stage</th><th>Focus</th><th style="width:14%">Status</th></tr>
+  <tr><td class="k">Semester 1</td><td>Linux, Bash, Git and GitHub, Markdown, Python basics, HTML and CSS, APIs</td><td>Current</td></tr>
+  <tr><td class="k">Semester 2</td><td>Data structures, SQL, stronger Python, responsive web basics</td><td>Planned</td></tr>
+  <tr><td class="k">Semester 3+</td><td>Statistics, NumPy, pandas, visualisation and introductory machine learning</td><td>Planned</td></tr>
+</table>
+</div>
+
+<h2>3. GitHub and LinkedIn profiles</h2>
+
+<div class="two-shots">
+  <figure>
+    <img src="figures/github-profile.png" alt="GitHub profile">
+  </figure>
+  <figure>
+    <img src="figures/linkedin-profile.png" alt="LinkedIn profile">
+  </figure>
+</div>
+<p class="caption">Figure 4 — The public GitHub profile (left) and the LinkedIn profile (right).</p>
+
+<p>The GitHub profile has the bio, a short profile README and the repository list. The LinkedIn
+headline matches the resume: <em>BCA AI &amp; Data Science Student | Python | Java | HTML &amp; CSS |
+Pandas | Aspiring Developer | K.R. Mangalam University</em>.</p>
+
+<h2>4. Portfolio website</h2>
+
+<figure>
+  <img src="figures/site-hero.png" alt="Top of the published portfolio website" style="width:145mm">
+</figure>
+<p class="caption">Figure 5 — The live site at <code>shivamsbisht.github.io/DeveloperPortfolio</code>.</p>
+
+<p>The site is plain HTML and CSS, hosted with GitHub Pages from the <code>main</code> branch
+root. It has sections for About, Skills, Projects, Roadmap, Practice and Contact, and links to
+the resume PDF.</p>
+
+<h1 class="section" id="conclusion"><span class="num">Section 6</span>Conclusion</h1>
+
+<p>This capstone covers the four course outcomes in one repository: Linux documentation, two
+working Bash scripts, a public Git repository with real API data, and a portfolio with a
+resume, a roadmap and a live website. The Linux, scripting and API work was tested on the
+Ubuntu virtual machine, and the output is saved next to the code.</p>
+
+<div class="sig">
+  <div class="line">Shivam Singh Bisht · 2601060041 · Section C</div>
+</div>
+
+<h1 class="section nobreak" id="appA"><span class="num">Appendix</span>Project Links</h1>
+
+<table class="grid">
+  <tr><th style="width:30%">Resource</th><th>URL</th></tr>
+  <tr><td class="k">Live portfolio</td><td><code>https://shivamsbisht.github.io/DeveloperPortfolio/</code></td></tr>
+  <tr><td class="k">Repository</td><td><code>https://github.com/shivamsbisht/DeveloperPortfolio</code></td></tr>
+  <tr><td class="k">GitHub profile</td><td><code>https://github.com/shivamsbisht</code></td></tr>
+  <tr><td class="k">LinkedIn profile</td><td><code>https://www.linkedin.com/in/shivam-bisht-a56102441/</code></td></tr>
+  <tr><td class="k">Email</td><td><code>shivamsbisht56@gmail.com</code></td></tr>
+</table>
+
+</body>
+</html>
